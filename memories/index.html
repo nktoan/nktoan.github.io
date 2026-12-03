@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Template: https://github.com/luost26/academic-homepage -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Memories - Toan Nguyen</title>
+    <meta name="description" content="Toan Nguyen, Postdoctoral Research Fellow, CRUISE Research Group, UNSW Sydney.">
+    <meta name="author" content="Toan Nguyen">
+    <link rel="icon" type="image/png" href="/assets/images/photos/favicon.png">
+    <link rel="alternate" type="application/atom+xml" title="My Latent Space" href="/feed.xml">
+
+    <!-- Set the colour theme before anything renders, to avoid a flash of the wrong theme -->
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem("theme"); } catch (e) {}
+            var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
+        })();
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/css/global.css">
+</head>
+<body class="bg-light" >
+    <nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5">
+    <div class="container-lg">
+        <a class="nav-link terminal-text" href="/" style="text-decoration: none;">
+            <strong>Toan Nguyen</strong>:<span class="t-path">~$</span>
+            <span class="t-msg">Xin chào! / Hi there!</span><span class="terminal-cursor"></span>
+        </a>
+        
+
+        <div class="d-flex align-items-center ml-auto order-sm-last">
+            <button class="theme-toggle" id="theme-toggle" type="button" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+                <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+            </button>
+            <button class="navbar-toggler ml-2" style="font-size: 1em; padding: 0.45em 0.6em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                
+                <li class="nav-item ">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                
+                <li class="nav-item ">
+                    <a class="nav-link" href="/publications">Publications</a>
+                </li>
+                
+                <li class="nav-item ">
+                    <a class="nav-link" href="/blog/">My Latent Space</a>
+                </li>
+                
+                <li class="nav-item active">
+                    <a class="nav-link" href="/memories/">Memories</a>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <div class="container-lg">
+        <div class="row justify-content-center">
+    <div class="col-lg-11">
+        <header class="memories-header mb-3">
+            <h1>Memories</h1>
+            <p class="text-muted mb-0">Places, people and moments I want to keep.</p>
+            
+        </header>
+
+        
+        <div class="memories-grid" id="memories-grid">
+            <figure class="memory" data-album="places" data-index="0">
+                <button class="memory-open" type="button" aria-label="Open photo: New Year by the water">
+                    <img src="/assets/images/memories/2024-01-geelong-new-year.jpg" alt="New Year by the water" loading="lazy">
+                </button>
+                
+                <figcaption>
+                    <span class="memory-caption">New Year by the water</span>
+                    <span class="memory-meta">Geelong waterfront, Australia, Jan 2024</span>
+                </figcaption>
+                
+            </figure>
+            
+        </div>
+        
+    </div>
+</div>
+
+<div class="memory-viewer" id="memory-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="mv-btn mv-close" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="mv-btn mv-prev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <figure class="mv-figure">
+        <img alt="">
+        <figcaption></figcaption>
+    </figure>
+    <button class="mv-btn mv-next" type="button" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+(function () {
+    var grid = document.getElementById("memories-grid");
+    if (!grid) return;
+    var viewer = document.getElementById("memory-viewer");
+    var vImg = viewer.querySelector("img"), vCap = viewer.querySelector("figcaption");
+    var current = 0;
+
+    function visible() {
+        return Array.prototype.filter.call(grid.querySelectorAll(".memory"), function (f) { return f.style.display !== "none"; });
+    }
+    function show(i) {
+        var items = visible();
+        if (!items.length) return;
+        current = (i + items.length) % items.length;
+        var f = items[current];
+        vImg.src = f.querySelector("img").src;
+        vImg.alt = f.querySelector("img").alt;
+        var cap = f.querySelector("figcaption");
+        vCap.innerHTML = cap ? cap.innerHTML : "";
+        var many = items.length > 1;
+        viewer.querySelector(".mv-prev").style.visibility = many ? "" : "hidden";
+        viewer.querySelector(".mv-next").style.visibility = many ? "" : "hidden";
+        viewer.hidden = false;
+        document.body.style.overflow = "hidden";
+        viewer.querySelector(".mv-close").focus();
+    }
+    function close() { viewer.hidden = true; document.body.style.overflow = ""; }
+
+    grid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".memory-open");
+        if (btn) show(visible().indexOf(btn.closest(".memory")));
+    });
+    viewer.querySelector(".mv-close").addEventListener("click", close);
+    viewer.querySelector(".mv-prev").addEventListener("click", function () { show(current - 1); });
+    viewer.querySelector(".mv-next").addEventListener("click", function () { show(current + 1); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) close(); });
+    document.addEventListener("keydown", function (e) {
+        if (viewer.hidden) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") show(current - 1);
+        if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    document.querySelectorAll("#album-filter .tag-chip").forEach(function (chip) {
+        chip.addEventListener("click", function (e) {
+            e.preventDefault();
+            var album = chip.getAttribute("data-album");
+            document.querySelectorAll("#album-filter .tag-chip").forEach(function (c) { c.classList.toggle("active", c === chip); });
+            grid.querySelectorAll(".memory").forEach(function (f) {
+                f.style.display = (!album || f.getAttribute("data-album") === album) ? "" : "none";
+            });
+        });
+    });
+})();
+</script>
+
+    </div>
+    <footer class="footer border-top py-2 mt-5 small">
+    <div class="container-lg">
+        <div class="row my-3">
+            <div class="col-6">
+                <div class="text-muted">
+                    <i>Last updated: Dec 2026</i>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="text-right text-muted">
+                    <span style="white-space: nowrap;">Built on <a href="https://github.com/luost26/academic-homepage" target="_blank"><i class="fas fa-pencil-ruler"></i> academic-homepage</a>.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js" integrity="sha512-XKa9Hemdy1Ui3KSGgJdgMyYlUg1gM+QhL6cnlyTe2qzMCYm4nAZ1PsVerQzTTXzonUR+dmswHqgJPuwCq1MaAg==" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '\\[', right: '\\]', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false}
+                ],
+                ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+                throwOnError: false
+            });
+        });
+    </script>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/bubble_visual_hash.js"></script>
+    <script src="/assets/js/semantic_scholar_citation_count.js"></script>
+</body>
+</html>
