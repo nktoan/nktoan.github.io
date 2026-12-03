@@ -20,6 +20,7 @@ short_bio: >-
   <p class="ip"><i class="fas fa-building-columns ic"></i>
     I'm a Postdoctoral Research Fellow at the School of Computer Science and Engineering, UNSW Sydney.
     I work with <a href="https://cruiseresearchgroup.github.io/">Prof. Flora Salim</a> in the CRUISE Research Group.
+    I'm also an AI/ML Scientist at <a href="https://www.datacruiser.ai/">DataCruiser</a>.
   </p>
   <p class="ip"><i class="fas fa-graduation-cap ic"></i>
     I received my PhD from the Applied Artificial Intelligence Initiative (A2I2), Deakin University,
@@ -63,7 +64,7 @@ portrait_caption: >-
 experience:
 - name: DataCruiser
   dept: "AI for the moving world"
-  position: AI Researcher
+  position: AI/ML Scientist
   date: May 2026 - Present
 - name: UNSW Sydney
   # logo: /assets/images/badges/unsw.png
