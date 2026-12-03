@@ -546,3 +546,7 @@ body > .container-lg { width: 100%; }
 .section-title { font-size: 1.25rem; letter-spacing: -0.015em; }
 .profile-name { font-size: 1.7rem; }
 .about-title { font-size: 1.9rem; }
+
+.text-profile-bio .bio-lead { font-size: 1.25rem; font-weight: 600; color: var(--title); margin-bottom: .6rem; }
+.text-profile-bio .bio-vn { font-weight: 400; color: var(--muted); font-size: 1.05rem; }
+.text-profile-bio p { margin-bottom: .85rem; }

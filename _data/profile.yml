@@ -1,5 +1,4 @@
 primary_name: "Toan Nguyen"
-secondary_name: "Khanh Toan Nguyen"
 navbar_name: ""
 
 positions:
@@ -17,11 +16,14 @@ linkedin: nktoan99
 
 short_bio_text_justify: false
 short_bio: >-
+  <p class="bio-lead">Hi! I'm Toan Nguyen <span class="bio-vn">(Vietnamese name: Khánh Toàn)</span>.</p>
   <p>
-    Hi! I'm Toan (Khanh) Nguyen, a Postdoctoral Research Fellow at the School of Computer Science and Engineering,
-    UNSW Sydney, where I work with <a href="https://cruiseresearchgroup.github.io/">Prof. Flora Salim</a> in the CRUISE Research Group.
-    I received my PhD from the Applied Artificial Intelligence Initiative (A2I2), Deakin University, supervised by
-    <a href="https://scholar.google.com.au/citations?user=BlTfdtMAAAAJ">Dr. Thin Nguyen</a> and
+    I'm a Postdoctoral Research Fellow at the School of Computer Science and Engineering, UNSW Sydney.
+    I work with <a href="https://cruiseresearchgroup.github.io/">Prof. Flora Salim</a> in the CRUISE Research Group.
+  </p>
+  <p>
+    I received my PhD from the Applied Artificial Intelligence Initiative (A2I2), Deakin University,
+    supervised by <a href="https://scholar.google.com.au/citations?user=BlTfdtMAAAAJ">Dr. Thin Nguyen</a> and
     <a href="https://scholar.google.com/citations?user=aD6y8joAAAAJ">Dr. Kien Do</a>.
     My thesis was on improving generalisation in discriminative and generative machine learning models.
   </p>
@@ -44,7 +46,7 @@ short_bio: >-
   <p>
     I'm always open to collaborations and discussions. Feel free to email me if you'd like to work together or just chat about research.
     Outside of research, I enjoy running and cooking, from baking to traditional Vietnamese dishes.
-    I also like reading about politics, social issues and algorithms, solving combinatorics problems, playing chess and gomoku, and watching football
+    I also like reading about politics, social issues and algorithms, solving combinatorics problems, playing chess (I love gambits) and gomoku, and watching football
     (I'm a big fan of tiki-taka).
   </p>
 
@@ -66,20 +68,38 @@ experience:
 education:
 - name: Deakin University
   # logo: /assets/images/badges/deakin.png
-  dept: Applied Artificial Intelligence Initiative (A2I2), Geelong
+  dept: Applied Artificial Intelligence Initiative (A2I2)
   position: >-
-    Ph.D. in Computer Science.
+    Ph.D. in Artificial Intelligence, with a full doctoral scholarship.
     Thesis: <i>Improving Generalisation in Discriminative and Generative Machine Learning Models</i>
-  date: Conferred Sep. 2026
+  date: Mar. 2022 - Sep. 2025
 - name: University of Science, VNU Ho Chi Minh City
   # logo: /assets/images/badges/hcmus.png
-  position: B.Sc. in Information Technology (Honors Program)
-  date: Dec. 2021
+  position: >-
+    Bachelor of Computer Science, First-Class Honours.
+    Excellent Degree, GPA 3.78/4.00 (top 1%).
+  date: Aug. 2017 - Oct. 2021
+- name: Luong The Vinh High School for the Gifted
+  dept: Bien Hoa, Dong Nai, Vietnam
+  position: Specialised Mathematics class
+  date: 2014 - 2017
 
-# awards:
-# - name: Example award
-#   date: 2024
+awards:
+- name: ICML Golden Reviewer
+  date: 2026
+- name: Full Scholarship for Doctoral Studies, A2I2, Deakin University
+  date: 2022
+- name: Excellent Graduation Thesis Award, VNU-HCM University of Science
+  date: 2021
 
 services:
-- "<b>Reviewer:</b> CVPR 2027, ICLR 2027, NeurIPS 2026, ICML 2026 (Golden Reviewer), ACL Rolling Review (EMNLP 2026)."
-- "<b>Supervision:</b> co-supervising Honours and Master's research students at UNSW."
+- "<b>Reviewer:</b> NeurIPS 2025, 2026; ICLR 2025, 2026, 2027; ICML 2026 (Golden Reviewer), 2027; CVPR 2025, 2027; ACL Rolling Review (EMNLP 2026)."
+- "<b>Supervision:</b> co-supervising Honours, Master's and research intern students at UNSW."
+- "<b>Teaching:</b> Teaching Assistant for DATA3001 (Data Science Project), UNSW, Term 3 2026. Practical session lecturer for Data Structures and Algorithms, Introduction to Artificial Intelligence, and Data Mining, VNU-HCM University of Science, 2021-2022."
+- >-
+  <b>Invited talks:</b>
+  <ul class="mb-0">
+    <li><i>When Models Learn Something New, What Do They Forget?</i>
+    <a href="https://zyecs.github.io/trustmm-dicta2026/">DICTA 2026 Workshop on Trustworthy Visual and Multimodal Agents</a>, UTS, Sydney, Dec. 2026.</li>
+    <li>Differentiable AI Reading Club, A2I2, Deakin University, on generative modelling, diffusion and flow methods, counterfactual reasoning, and causal machine learning.</li>
+  </ul>
