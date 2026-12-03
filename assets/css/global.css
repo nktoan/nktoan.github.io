@@ -550,3 +550,16 @@ body > .container-lg { width: 100%; }
 .text-profile-bio .bio-lead { font-size: 1.25rem; font-weight: 600; color: var(--title); margin-bottom: .6rem; }
 .text-profile-bio .bio-vn { font-weight: 400; color: var(--muted); font-size: 1.05rem; }
 .text-profile-bio p { margin-bottom: .85rem; }
+
+/* About Me: a small icon in front of each paragraph */
+.text-profile-bio .ip { position: relative; padding-left: 2.1rem; }
+.text-profile-bio .ip > .ic {
+    position: absolute; left: 0; top: .32rem;
+    width: 1.5rem; text-align: center;
+    color: var(--accent); font-size: 1.05rem;
+}
+.text-profile-bio .ip .bio-list { padding-left: 1.2rem; }
+.text-profile-bio .hb { color: var(--hl2); font-size: .9em; margin-left: .1rem; }
+.text-profile-bio .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.2s ease-in-out 0.4s 2; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .text-profile-bio .wave { animation: none; } }
