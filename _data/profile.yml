@@ -6,7 +6,7 @@ positions:
 - name: CRUISE Research Group, UNSW Sydney
   # logo: /assets/images/badges/unsw.png   # optional: drop a small logo here
 
-email: "ktoan271199@gmail.com"
+email: "toan.nguyen@unsw.edu.au"
 # cv_link: /assets/files/cv.pdf
 gscholar: G44wtd4AAAAJ
 github: nktoan
@@ -105,7 +105,7 @@ services:
   <b>Supervision</b> (UNSW):
   <ul class="mb-0">
     <li>Co-leading the <i>Multimodal Foundation Models: Continual Reasoning &amp; Adaptation</i> group, with 2 Master's and 3 Honours students, all graduated in Term 3 2026.</li>
-    <li>Currently supervising 3 Honours students working on agentic AI, time series and financial data.</li>
+    <li>Co-supervising 3 Honours students working on agentic AI, time series and financial data.</li>
   </ul>
 - >-
   <b>Teaching:</b>
