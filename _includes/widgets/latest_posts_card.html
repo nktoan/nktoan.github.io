@@ -1,0 +1,20 @@
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+{%- if posts.size > 0 -%}
+<div class="my-3 bg-white shadow-sm rounded-xl">
+    <div class="p-3 border-bottom border-gray section-title">
+        <i class="fas fa-feather-alt"></i> Latest from {{ site.data.display.blog.title }}
+        <a href="{{ '/blog/' | relative_url }}" class="pub-link small font-weight-normal">(all posts <i class="fas fa-angle-double-right"></i>)</a>
+    </div>
+    <div class="px-3">
+        {% for post in posts limit: include.limit %}
+        <div class="py-2 d-flex {% unless forloop.last %}border-bottom border-gray{% endunless %}">
+            <div class="mr-3 text-muted small no-break pt-1">{{ post.date | date: "%b %d, %Y" }}</div>
+            <div>
+                <a class="post-item-title" style="font-size: 1rem;" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                {% if post.description %}<div class="small text-muted">{{ post.description }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{%- endif -%}

@@ -1,0 +1,15 @@
+# Photos shown on the Memories page (/memories/), newest first.
+# 1. Put the photo in assets/images/memories/ (long side around 1600px keeps the page fast).
+# 2. Add an entry below. Only `image` is required.
+#
+# - image: /assets/images/memories/2026-09-deakin-graduation.jpg
+#   caption: PhD graduation ceremony at Deakin
+#   place: Geelong, Australia
+#   date: 2026-09
+#   album: Milestones        # optional, used for the filter buttons
+
+- image: /assets/images/memories/2024-01-geelong-new-year.jpg
+  caption: New Year by the water
+  place: Geelong waterfront, Australia
+  date: 2024-01
+  album: Places

@@ -1,0 +1,75 @@
+<div class="row sticky-top" style="top: 80px; z-index: 1;">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body px-4 pt-4 pb-3">
+                {% if site.data.profile.portrait_url %}
+                <div class="row">
+                    <div class="col text-center">
+                        <div class="figure">
+                            <div class="avatar-container">
+                                <img src="{{ site.data.profile.portrait_url | relative_url }}"
+                                     class="figure-img img-fluid img-thumbnail rounded-circle shadow avatar-img"
+                                     alt="{{ site.data.profile.primary_name }}"
+                                     data-toggle="tooltip" data-placement="top"
+                                     title="{{ site.data.profile.portrait_caption }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                <div class="row">
+                    <div class="col text-center h4 mb-1 profile-name">{{ site.data.profile.primary_name }}</div>
+                </div>
+
+                <div class="row small">
+                    <div class="col text-center">
+                        {% for position in site.data.profile.positions %}
+                        {{ position.name }}
+                        {% if position.logo -%}
+                        <img src="{{ position.logo | relative_url }}" alt="" class="inline-badge" style="max-height: 1.2em; vertical-align: middle; margin-left: 5px;"/>
+                        {%- endif %}
+                        <br/>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="row small mt-1">
+                    <div class="col text-center">
+                        <a class="email-text follow_href" href="mailto:{{ site.data.profile.email | encode_email }}">
+                            {{ site.data.profile.email | replace: "@", "(at)" }}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row pt-2">
+                    <div class="col text-center h4 mb-0">
+                        {% if site.data.profile.gscholar %}
+                        {%- if site.data.profile.gscholar contains 'scholar.google' -%}
+                        {%- assign gscholar_url = site.data.profile.gscholar -%}
+                        {%- else -%}
+                        {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
+                        {%- endif -%}
+                        <a class="px-1 no-break follow_href" target="_blank" href="{{ gscholar_url }}" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+                        {% endif %}
+                        {% if site.data.profile.github %}
+                        <a class="px-1 no-break follow_href" target="_blank" href="https://github.com/{{ site.data.profile.github }}" title="GitHub"><i class="fab fa-github"></i></a>
+                        {% endif %}
+                        {% if site.data.profile.linkedin %}
+                        <a class="px-1 no-break follow_href" target="_blank" href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        {% endif %}
+                        {% if site.data.profile.twitter %}
+                        <a class="px-1 no-break follow_href" target="_blank" href="https://x.com/{{ site.data.profile.twitter }}" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+                        {% endif %}
+                        {% if site.data.profile.orcid %}
+                        <a class="px-1 no-break follow_href" target="_blank" href="https://orcid.org/{{ site.data.profile.orcid }}" title="ORCID"><i class="ai ai-orcid"></i></a>
+                        {% endif %}
+                        {% if site.data.profile.cv_link %}
+                        <a class="px-1 no-break follow_href" target="_blank" href="{{ site.data.profile.cv_link | relative_url }}" title="CV"><i class="ai ai-cv"></i></a>
+                        {% endif %}
+                        <a class="px-1 no-break follow_href" href="{{ '/blog/' | relative_url }}" title="{{ site.data.display.blog.title }}"><i class="fas fa-feather-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

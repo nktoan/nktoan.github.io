@@ -1,0 +1,34 @@
+homepage:
+  show_experience: true
+  show_news: true
+  show_selected_publications: true
+  show_latest_posts: true
+  num_news: 10
+  num_posts: 3
+
+blog:
+  title: My Latent Space
+  description: >-
+    Notes on papers I read, ideas I'm chewing on, and things I learn along the way.
+  # Optional comments under each post via GitHub Discussions (https://giscus.app).
+  # Fill these in from the giscus.app setup page to enable; leave repo empty to disable.
+  giscus:
+    repo: ""          # e.g. nktoan/nktoan.github.io
+    repo_id: ""
+    category: ""      # e.g. Announcements
+    category_id: ""
+
+# Visitor map (see who is viewing the site, e.g. reviewers).
+# 1. Sign up at https://clustrmaps.com/ and add https://nktoan.github.io as your site.
+# 2. Choose the "Map" widget; the code contains `...map_v2.js?...&d=XXXXXXXX`.
+# 3. Paste the value of `d` below. Leave empty to hide the map.
+visitor_map:
+  clustrmaps_id: ""
+  width: 300
+
+# Optional Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to disable.
+google_analytics: ""
+
+# Feel free to replace the footer text, but please keep the credit to the template.
+footer_text: >-
+  <span style="white-space: nowrap;">Built on <a href="https://github.com/luost26/academic-homepage" target="_blank"><i class="fas fa-pencil-ruler"></i> academic-homepage</a>.</span>

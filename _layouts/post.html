@@ -1,0 +1,93 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign read_time = words | divided_by: 200 | plus: 1 -%}
+
+<div class="row justify-content-center">
+    <div class="{% if page.toc %}col-lg-9{% else %}col-lg-10{% endif %}">
+        <div class="mb-2 small">
+            <a class="follow_href" href="{{ '/blog/' | relative_url }}"><i class="fas fa-arrow-left"></i> {{ site.data.display.blog.title }}</a>
+        </div>
+        <article class="bg-white shadow-sm rounded-xl p-4 p-md-5">
+            <header class="mb-4">
+                <h1 class="mb-2" style="font-size: 2rem;">{{ page.title }}</h1>
+                {% if page.description %}<p class="lead text-muted mb-2">{{ page.description }}</p>{% endif %}
+                <div class="post-meta">
+                    <i class="far fa-calendar"></i> {{ page.date | date: "%B %d, %Y" }}
+                    <span class="sep">&middot;</span><i class="far fa-clock"></i> {{ read_time }} min read
+                    {% if page.tags.size > 0 %}<span class="sep">&middot;</span>
+                    {% for t in page.tags %}<a class="tag-chip mb-0" href="{{ '/blog/' | relative_url }}?tag={{ t | slugify }}">#{{ t }}</a>{% endfor %}
+                    {% endif %}
+                </div>
+            </header>
+
+            <div class="post-content" id="post-content">
+                {{ content }}
+            </div>
+
+            <hr>
+            <div class="d-flex post-nav small">
+                <div class="pr-2">
+                    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><i class="fas fa-angle-left"></i> {{ page.previous.title }}</a>{% endif %}
+                </div>
+                <div class="ml-auto text-right pl-2">
+                    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} <i class="fas fa-angle-right"></i></a>{% endif %}
+                </div>
+            </div>
+
+            {%- assign gc = site.data.display.blog.giscus -%}
+            {% if gc and gc.repo and gc.repo != "" and page.comments != false %}
+            <div class="mt-4" id="giscus-container"></div>
+            <script>
+                (function () {
+                    var s = document.createElement("script");
+                    s.src = "https://giscus.app/client.js";
+                    s.setAttribute("data-repo", "{{ gc.repo }}");
+                    s.setAttribute("data-repo-id", "{{ gc.repo_id }}");
+                    s.setAttribute("data-category", "{{ gc.category }}");
+                    s.setAttribute("data-category-id", "{{ gc.category_id }}");
+                    s.setAttribute("data-mapping", "pathname");
+                    s.setAttribute("data-reactions-enabled", "1");
+                    s.setAttribute("data-input-position", "bottom");
+                    s.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+                    s.setAttribute("data-lang", "en");
+                    s.crossOrigin = "anonymous";
+                    s.async = true;
+                    document.getElementById("giscus-container").appendChild(s);
+                })();
+            </script>
+            {% endif %}
+        </article>
+    </div>
+
+    {% if page.toc %}
+    <div class="col-lg-3 d-none d-lg-block">
+        <nav class="post-toc sticky-top" id="post-toc" style="top: 90px; display: none;">
+            <div class="toc-title">Contents</div>
+        </nav>
+    </div>
+    <script>
+    (function () {
+        var toc = document.getElementById("post-toc");
+        var heads = document.querySelectorAll("#post-content h2, #post-content h3");
+        if (!toc || heads.length < 2) return;
+        heads.forEach(function (h, i) {
+            if (!h.id) h.id = "sec-" + i;
+            var a = document.createElement("a");
+            a.href = "#" + h.id;
+            a.textContent = h.textContent;
+            a.className = h.tagName === "H3" ? "toc-h3" : "toc-h2";
+            toc.appendChild(a);
+        });
+        toc.style.display = "block";
+        var links = toc.querySelectorAll("a");
+        window.addEventListener("scroll", function () {
+            var current = 0;
+            heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 120) current = i; });
+            links.forEach(function (l, i) { l.classList.toggle("active", i === current); });
+        }, { passive: true });
+    })();
+    </script>
+    {% endif %}
+</div>

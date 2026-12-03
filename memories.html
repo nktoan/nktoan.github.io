@@ -1,0 +1,113 @@
+---
+layout: default
+title: Memories
+navbar_title: Memories
+permalink: /memories/
+---
+{%- assign photos = site.data.memories -%}
+{%- assign albums = "" | split: "" -%}
+{%- for m in photos -%}{%- if m.album -%}{%- assign albums = albums | push: m.album -%}{%- endif -%}{%- endfor -%}
+{%- assign albums = albums | uniq -%}
+
+<div class="row justify-content-center">
+    <div class="col-lg-11">
+        <header class="memories-header mb-3">
+            <h1>Memories</h1>
+            <p class="text-muted mb-0">Places, people and moments I want to keep.</p>
+            {% if albums.size > 1 %}
+            <div class="mt-3" id="album-filter">
+                <a class="tag-chip active" data-album="">All</a>
+                {% for a in albums %}<a class="tag-chip" data-album="{{ a | slugify }}">{{ a }}</a>{% endfor %}
+            </div>
+            {% endif %}
+        </header>
+
+        {% if photos == nil or photos.size == 0 %}
+        <div class="bg-white shadow-sm rounded-xl p-4 text-muted">No photos yet. Add some in <code>_data/memories.yml</code>.</div>
+        {% else %}
+        <div class="memories-grid" id="memories-grid">
+            {% for m in photos %}
+            {%- capture when -%}{%- if m.date -%}{%- assign d = m.date | append: "" -%}{%- if d.size == 7 -%}{{ d | append: "-01" | date: "%b %Y" }}{%- else -%}{{ d | date: "%b %Y" }}{%- endif -%}{%- endif -%}{%- endcapture -%}
+            <figure class="memory" data-album="{{ m.album | slugify }}" data-index="{{ forloop.index0 }}">
+                <button class="memory-open" type="button" aria-label="Open photo: {{ m.caption | default: 'photo' }}">
+                    <img src="{{ m.image | relative_url }}" alt="{{ m.caption | default: '' }}" loading="lazy">
+                </button>
+                {% if m.caption or m.place or when != "" %}
+                <figcaption>
+                    {% if m.caption %}<span class="memory-caption">{{ m.caption }}</span>{% endif %}
+                    <span class="memory-meta">{{ m.place }}{% if m.place and when != "" %}, {% endif %}{{ when }}</span>
+                </figcaption>
+                {% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="memory-viewer" id="memory-viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="mv-btn mv-close" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="mv-btn mv-prev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+    <figure class="mv-figure">
+        <img alt="">
+        <figcaption></figcaption>
+    </figure>
+    <button class="mv-btn mv-next" type="button" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<script>
+(function () {
+    var grid = document.getElementById("memories-grid");
+    if (!grid) return;
+    var viewer = document.getElementById("memory-viewer");
+    var vImg = viewer.querySelector("img"), vCap = viewer.querySelector("figcaption");
+    var current = 0;
+
+    function visible() {
+        return Array.prototype.filter.call(grid.querySelectorAll(".memory"), function (f) { return f.style.display !== "none"; });
+    }
+    function show(i) {
+        var items = visible();
+        if (!items.length) return;
+        current = (i + items.length) % items.length;
+        var f = items[current];
+        vImg.src = f.querySelector("img").src;
+        vImg.alt = f.querySelector("img").alt;
+        var cap = f.querySelector("figcaption");
+        vCap.innerHTML = cap ? cap.innerHTML : "";
+        var many = items.length > 1;
+        viewer.querySelector(".mv-prev").style.visibility = many ? "" : "hidden";
+        viewer.querySelector(".mv-next").style.visibility = many ? "" : "hidden";
+        viewer.hidden = false;
+        document.body.style.overflow = "hidden";
+        viewer.querySelector(".mv-close").focus();
+    }
+    function close() { viewer.hidden = true; document.body.style.overflow = ""; }
+
+    grid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".memory-open");
+        if (btn) show(visible().indexOf(btn.closest(".memory")));
+    });
+    viewer.querySelector(".mv-close").addEventListener("click", close);
+    viewer.querySelector(".mv-prev").addEventListener("click", function () { show(current - 1); });
+    viewer.querySelector(".mv-next").addEventListener("click", function () { show(current + 1); });
+    viewer.addEventListener("click", function (e) { if (e.target === viewer) close(); });
+    document.addEventListener("keydown", function (e) {
+        if (viewer.hidden) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") show(current - 1);
+        if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    document.querySelectorAll("#album-filter .tag-chip").forEach(function (chip) {
+        chip.addEventListener("click", function (e) {
+            e.preventDefault();
+            var album = chip.getAttribute("data-album");
+            document.querySelectorAll("#album-filter .tag-chip").forEach(function (c) { c.classList.toggle("active", c === chip); });
+            grid.querySelectorAll(".memory").forEach(function (f) {
+                f.style.display = (!album || f.getAttribute("data-album") === album) ? "" : "none";
+            });
+        });
+    });
+})();
+</script>

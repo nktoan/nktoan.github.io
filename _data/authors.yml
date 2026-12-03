@@ -1,0 +1,14 @@
+# Each key is the author name as written in _publications/*.md.
+# Add `url` to link a co-author, `bold: true` to highlight yourself.
+# Suffix a name with * (equal contribution) or # (corresponding author) in the publication file.
+"Toan Nguyen":
+  bold: true
+
+"Kien Do":
+  url: https://scholar.google.com/citations?user=aD6y8joAAAAJ
+
+"Thin Nguyen":
+  url: https://scholar.google.com.au/citations?user=BlTfdtMAAAAJ
+
+"Flora D. Salim":
+  url: https://cruiseresearchgroup.github.io/

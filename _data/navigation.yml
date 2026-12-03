@@ -1,0 +1,10 @@
+pages:
+# NOTE: `name` must match the `navbar_title` in the page's front matter so the active item is highlighted.
+- name: Home
+  url: /
+- name: Publications
+  url: /publications
+- name: My Latent Space
+  url: /blog/
+- name: Memories
+  url: /memories/

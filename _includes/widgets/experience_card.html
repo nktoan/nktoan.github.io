@@ -1,0 +1,45 @@
+{%- assign sections = "experience,education" | split: "," -%}
+{%- for key in sections -%}
+{%- assign entries = site.data.profile[key] -%}
+{%- if entries -%}
+<div class="my-3 bg-white shadow-sm rounded-xl">
+    <div class="p-3 border-bottom border-gray section-title">
+        {% if key == "experience" %}<i class="fas fa-briefcase"></i> Experience{% else %}<i class="fas fa-graduation-cap"></i> Education{% endif %}
+    </div>
+    <div class="px-4 pt-3 pb-2">
+        <ul class="list-unstyled mb-1 timeline">
+            {% for item in entries %}
+            <li class="media mb-3 timeline-item">
+                <div class="timeline-date"><em>{{ item.date }}</em></div>
+                <div class="media-body timeline-content">
+                    <div class="d-flex align-items-center flex-wrap">
+                        <div class="institution-name">{{ item.name }}</div>
+                        {% if item.logo %}<img src="{{ item.logo | relative_url }}" alt="" class="timeline-logo ml-2">{% endif %}
+                        {% if item.logo2 %}<img src="{{ item.logo2 | relative_url }}" alt="" class="timeline-logo ml-1">{% endif %}
+                    </div>
+                    {% if item.dept %}<div class="small text-muted">{{ item.dept }}</div>{% endif %}
+                    <div class="small">{{ item.position }}</div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{%- endif -%}
+{%- endfor -%}
+
+{% if site.data.profile.awards %}
+<div class="my-3 bg-white shadow-sm rounded-xl">
+    <div class="p-3 border-bottom border-gray section-title"><i class="fas fa-trophy"></i> Honors &amp; Awards</div>
+    <ul class="small pl-5 pr-3 py-3 mb-0">
+        {% for item in site.data.profile.awards %}
+        <li class="mb-1">
+            <div class="d-flex">
+                <div>{{ item.name }}</div>
+                <div class="ml-auto pl-3 mt-auto no-break text-muted"><em>{{ item.date }}</em></div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}

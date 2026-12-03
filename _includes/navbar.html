@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5">
+    <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
+        <a class="nav-link terminal-text" href="{{ '/' | relative_url }}" style="text-decoration: none;">
+            <strong>{{ site.data.profile.primary_name }}</strong>:<span class="t-path">~$</span>
+            <span class="t-msg">Xin chào! / Hi there!</span><span class="terminal-cursor"></span>
+        </a>
+        {% if site.data.profile.navbar_name != "" %}<a class="navbar-brand"><strong>{{ site.data.profile.navbar_name }}</strong></a>{% endif %}
+
+        <div class="d-flex align-items-center ml-auto order-sm-last">
+            <button class="theme-toggle" id="theme-toggle" type="button" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+                <i class="fas fa-moon"></i><i class="fas fa-sun"></i>
+            </button>
+            <button class="navbar-toggler ml-2" style="font-size: 1em; padding: 0.45em 0.6em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                {% for item in site.data.navigation.pages %}
+                <li class="nav-item {% if item.name == page.navbar_title %}active{% endif %}">
+                    <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>

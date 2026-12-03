@@ -1,0 +1,25 @@
+<footer class="footer border-top py-2 mt-5 small">
+    <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
+        {%- assign vm = site.data.display.visitor_map -%}
+        {%- if vm.clustrmaps_id and vm.clustrmaps_id != "" %}
+        <div class="row mt-3">
+            <div class="col visitor-map">
+                <div class="visitor-map-label"><i class="fas fa-globe-asia"></i> Visitors</div>
+                <script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?cl=7a8591&w={{ vm.width | default: 300 }}&t=n&d={{ vm.clustrmaps_id }}&co=ffffff&cmo=3f9b9c&cmn=ff5353&ct=6c757d"></script>
+            </div>
+        </div>
+        {%- endif %}
+        <div class="row my-3">
+            <div class="col-6">
+                <div class="text-muted">
+                    <i>Last updated: {{ "now" | date: "%b %Y" }}</i>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="text-right text-muted">
+                    {{ site.data.display.footer_text }}
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,104 @@
+---
+layout: default
+title: My Latent Space
+navbar_title: My Latent Space
+permalink: /blog/
+---
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+{%- assign all_tags = "" | split: "" -%}
+{%- for p in posts -%}{%- assign all_tags = all_tags | concat: p.tags -%}{%- endfor -%}
+{%- assign all_tags = all_tags | uniq | sort_natural -%}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="bg-white shadow-sm rounded-xl p-4 mb-3 blog-header">
+            <div class="d-flex align-items-start">
+                <div>
+                    <h1>{{ site.data.display.blog.title }}</h1>
+                    <div class="latent-dots small mb-2">z ~ q(z | x)</div>
+                    <p class="text-muted mb-0">{{ site.data.display.blog.description }}</p>
+                </div>
+                <a class="ml-auto follow_href h5 mb-0" href="{{ '/feed.xml' | relative_url }}" title="RSS feed"><i class="fas fa-rss"></i></a>
+            </div>
+            {% if all_tags.size > 0 %}
+            <div class="mt-3" id="tag-filter">
+                <a class="tag-chip active" data-tag="">all ({{ posts.size }})</a>
+                {% for t in all_tags %}
+                {%- assign n = 0 -%}
+                {%- for p in posts -%}{%- if p.tags contains t -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+                <a class="tag-chip" data-tag="{{ t | slugify }}">#{{ t }} ({{ n }})</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        {% if posts.size == 0 %}
+        <div class="bg-white shadow-sm rounded-xl p-4 text-muted">No posts yet. The first one is on its way.</div>
+        {% endif %}
+
+        {% assign posts_by_year = posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+        {% for year in posts_by_year %}
+        <div class="bg-white shadow-sm rounded-xl mb-3 year-block">
+            <div class="px-4 pt-3 pb-1 post-year">{{ year.name }}</div>
+            <div class="px-4">
+            {% for post in year.items %}
+                {%- assign words = post.content | strip_html | number_of_words -%}
+                {%- assign read_time = words | divided_by: 200 | plus: 1 -%}
+                {%- capture tag_slugs -%}{% for t in post.tags %}{{ t | slugify }} {% endfor %}{%- endcapture -%}
+                <div class="post-item py-3" data-tags="{{ tag_slugs | strip }}">
+                    <div class="row">
+                        <div class="{% if post.thumbnail %}col-sm-9{% else %}col-12{% endif %}">
+                            {% if post.redirect %}
+                            <a class="post-item-title" href="{{ post.redirect }}" target="_blank">{{ post.title }} <i class="fas fa-external-link-alt small"></i></a>
+                            {% else %}
+                            <a class="post-item-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                            {% endif %}
+                            {% if post.description %}<div class="mt-1">{{ post.description }}</div>{% endif %}
+                            <div class="post-meta mt-1">
+                                <i class="far fa-calendar"></i> {{ post.date | date: "%b %d, %Y" }}
+                                <span class="sep">&middot;</span><i class="far fa-clock"></i> {{ read_time }} min read
+                                {% if post.tags.size > 0 %}<span class="sep">&middot;</span>
+                                {% for t in post.tags %}<a class="tag-chip mb-0" data-tag="{{ t | slugify }}">#{{ t }}</a>{% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if post.thumbnail %}
+                        <div class="col-sm-3 mt-2 mt-sm-0">
+                            <img class="post-thumb" src="{{ post.thumbnail | relative_url }}" alt="">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+(function () {
+    var chips = document.querySelectorAll(".tag-chip[data-tag]");
+    function filter(tag) {
+        document.querySelectorAll("#tag-filter .tag-chip").forEach(function (c) {
+            c.classList.toggle("active", c.getAttribute("data-tag") === tag);
+        });
+        document.querySelectorAll(".post-item").forEach(function (el) {
+            var tags = (el.getAttribute("data-tags") || "").split(" ");
+            el.style.display = (!tag || tags.indexOf(tag) >= 0) ? "" : "none";
+        });
+        document.querySelectorAll(".year-block").forEach(function (b) {
+            var visible = Array.prototype.some.call(b.querySelectorAll(".post-item"), function (el) { return el.style.display !== "none"; });
+            b.style.display = visible ? "" : "none";
+        });
+        var url = new URL(window.location);
+        if (tag) url.searchParams.set("tag", tag); else url.searchParams.delete("tag");
+        history.replaceState(null, "", url);
+    }
+    chips.forEach(function (c) {
+        c.addEventListener("click", function (e) { e.preventDefault(); filter(c.getAttribute("data-tag")); });
+    });
+    var initial = new URLSearchParams(window.location.search).get("tag");
+    if (initial) filter(initial);
+})();
+</script>

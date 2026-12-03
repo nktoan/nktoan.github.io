@@ -1,0 +1,85 @@
+primary_name: "Toan Nguyen"
+secondary_name: "Khanh Toan Nguyen"
+navbar_name: ""
+
+positions:
+- name: Postdoctoral Research Fellow
+- name: CRUISE Research Group, UNSW Sydney
+  # logo: /assets/images/badges/unsw.png   # optional: drop a small logo here
+
+email: "ktoan271199@gmail.com"
+# cv_link: /assets/files/cv.pdf
+gscholar: G44wtd4AAAAJ
+github: nktoan
+linkedin: nktoan99
+# twitter: your-handle      # without the '@'
+# orcid: 0000-0000-0000-0000
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>
+    Hi! I'm Toan (Khanh) Nguyen, a Postdoctoral Research Fellow at the School of Computer Science and Engineering,
+    UNSW Sydney, where I work with <a href="https://cruiseresearchgroup.github.io/">Prof. Flora Salim</a> in the CRUISE Research Group.
+    I received my PhD from the Applied Artificial Intelligence Initiative (A2I2), Deakin University, supervised by
+    <a href="https://scholar.google.com.au/citations?user=BlTfdtMAAAAJ">Dr. Thin Nguyen</a> and
+    <a href="https://scholar.google.com/citations?user=aD6y8joAAAAJ">Dr. Kien Do</a>.
+    My thesis was on improving generalisation in discriminative and generative machine learning models.
+  </p>
+  <p class="mb-1 bio-subtitle"><i class="fas fa-flask"></i> Research interests</p>
+  <ul class="bio-list">
+    <li><b>Machine learning</b>, with a focus on <b>generalisation</b> beyond the training data.</li>
+    <li><b>Continual learning</b>: models that keep learning after deployment without forgetting what they already know.</li>
+    <li><b>Foundation models</b>: generative, discriminative, world, causal and action (VLA) models.</li>
+  </ul>
+  <p>
+    I believe today's AI can already do many things, but it is not the end point, and not yet the AI we really want.
+    My long-term goal is true AI that can <b class="v">understand</b> the physical world as it really is, <b class="v">act</b> in it,
+    <b class="v">learn</b> continually from experience, <b class="v">reason</b> about cause and effect, and <b class="v">generalise</b> to situations it has never seen.
+  </p>
+  <p>
+    I like to <b>think differently</b>. What I enjoy most is connecting problems that look unrelated, going back to <b>first principles</b>,
+    and looking for the <b>general pattern</b> behind them. That is usually where new angles and creative ideas come from for me.
+    I like to challenge the usual way of doing things and to try things that are new and underexplored.
+  </p>
+  <p>
+    I'm always open to collaborations and discussions. Feel free to email me if you'd like to work together or just chat about research.
+    Outside of research, I enjoy running and cooking, from baking to traditional Vietnamese dishes.
+    I also like reading about politics, social issues and algorithms, solving combinatorics problems, playing chess and gomoku, and watching football
+    (I'm a big fan of tiki-taka).
+  </p>
+
+portrait_url: /assets/images/photos/portrait.jpg
+portrait_caption: >-
+  Geelong waterfront, New Year 2024.
+
+experience:
+- name: DataCruiser
+  dept: UNSW AI spinout, "AI for the moving world"
+  position: AI Researcher
+  date: May 2026 - Present
+- name: UNSW Sydney
+  # logo: /assets/images/badges/unsw.png
+  dept: School of Computer Science and Engineering, CRUISE Research Group
+  position: Postdoctoral Research Fellow
+  date: Oct. 2025 - Present
+
+education:
+- name: Deakin University
+  # logo: /assets/images/badges/deakin.png
+  dept: Applied Artificial Intelligence Initiative (A2I2), Geelong
+  position: >-
+    Ph.D. in Computer Science.
+    Thesis: <i>Improving Generalisation in Discriminative and Generative Machine Learning Models</i>
+  date: Conferred Sep. 2026
+- name: University of Science, VNU Ho Chi Minh City
+  # logo: /assets/images/badges/hcmus.png
+  position: B.Sc. in Information Technology (Honors Program)
+  date: Dec. 2021
+
+# awards:
+# - name: Example award
+#   date: 2024
+
+services:
+- "<b>Reviewer:</b> NeurIPS 2026, ICLR 2027, ACL Rolling Review (EMNLP 2026), WACV 2027, AAMAS 2027."
+- "<b>Supervision:</b> co-supervising Honours and Master's research students at UNSW."

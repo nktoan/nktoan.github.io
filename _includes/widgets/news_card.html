@@ -1,0 +1,21 @@
+{% assign news_by_year = site.news | sort: "date" | reverse | slice: 0, include.limit | group_by_exp: "item", "item.date | date: '%Y'" -%}
+
+<div class="my-3 bg-white shadow-sm rounded-xl">
+    <div class="p-3 mb-0 border-bottom border-gray section-title"><i class="fas fa-bullhorn"></i> News</div>
+    <div class="px-3 pb-1 small">
+        {% for year in news_by_year %}
+        <div class="media py-2 {% if not_first -%}border-top border-gray{%- endif %}">
+            {% assign not_first = true %}
+            <div class="mr-3 my-1 news-year">{{ year.name }}</div>
+            <div class="media-body">
+                {% for item in year.items %}
+                <div class="my-1 d-flex">
+                    <div class="news-month">{{ item.date | date: "%b" }}</div>
+                    <div class="news-text">{{ item.title }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

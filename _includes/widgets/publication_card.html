@@ -1,0 +1,10 @@
+{% assign publications = include.publications %}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl overflow-hidden">
+    <div class="border-bottom border-gray p-3 mb-0 section-title">
+        {% if include.title %}{{ include.title }}{% else %}Selected Publications{% endif %}
+        <a href="{{ '/publications' | relative_url }}" class="pub-link small font-weight-normal">(view all <i class="fas fa-angle-double-right"></i>)</a>
+    </div>
+    {% for item in publications limit:include.limit %}
+        {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last %}
+    {% endfor %}
+</div>
