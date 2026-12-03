@@ -29,6 +29,5 @@ visitor_map:
 # Optional Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to disable.
 google_analytics: ""
 
-# Feel free to replace the footer text, but please keep the credit to the template.
-footer_text: >-
-  <span style="white-space: nowrap;">Built on <a href="https://github.com/luost26/academic-homepage" target="_blank"><i class="fas fa-pencil-ruler"></i> academic-homepage</a>.</span>
+# Optional text on the right side of the footer (HTML allowed). Leave empty to hide.
+footer_text: ""
