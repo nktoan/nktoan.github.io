@@ -27,7 +27,12 @@
 <div class="d-none d-md-block">
     <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if item.selected and page.path contains 'publications' %}selected-publication{% endif %}">
         <div class="col-md-4 col-xl-3 p-3 d-flex align-items-start publication-container">
-            {%- if item.cover -%}
+            {%- if item.cover_video -%}
+            <video class="publication-cover rounded-sm cover-video zoomable" title="Click to enlarge"
+                   muted loop playsinline preload="none"
+                   {% if item.cover %}poster="{{ item.cover | relative_url }}"{% endif %}
+                   data-video="{{ item.cover_video | relative_url }}"></video>
+            {%- elsif item.cover -%}
             <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy publication-cover rounded-sm zoomable" title="Click to enlarge" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
             {%- else -%}
             <svg class="bubble-visual-hash lazy w-100 rounded-sm" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>

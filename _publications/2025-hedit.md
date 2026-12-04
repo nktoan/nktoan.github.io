@@ -8,6 +8,7 @@ pub_date: "2025"
 abstract: >-
   A training-free image editing framework that treats editing as a reverse-time bridge built with Doob's h-transform. The update splits cleanly into a reconstruction term and an editing term, which makes it easy to combine text-guided, reward-guided and style edits.
 cover: /assets/images/covers/h-edit.jpg
+cover_video: /assets/videos/covers/h-edit.mp4
 authors:
 - Toan Nguyen*
 - Kien Do*

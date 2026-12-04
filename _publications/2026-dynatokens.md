@@ -7,7 +7,8 @@ pub_ab:   "EMNLP"
 pub_date: "2026"
 abstract: >-
   A hypernetwork generates per-layer adapter prompts for a frozen video-language model, so it can learn a stream of VideoQA tasks while controlling how much the token representations drift between tasks.
-cover: /assets/images/covers/dynatokens.jpg
+cover: /assets/images/covers/dynatokens-anim.jpg
+cover_video: /assets/videos/covers/dynatokens.mp4
 authors:
 - Toan Nguyen
 - Yang Liu

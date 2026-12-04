@@ -444,7 +444,9 @@ html[data-theme="dark"] .highlight .na, html[data-theme="dark"] .highlight .nt {
     padding: 2rem; cursor: zoom-out;
 }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 96vw; max-height: 90vh; border-radius: .5rem; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lightbox img, .lightbox video { max-width: 96vw; max-height: 90vh; border-radius: .5rem; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lightbox video { cursor: auto; }
+video.cover-video { cursor: zoom-in; display: block; }
 
 .news-month {
     flex: 0 0 2.6rem;

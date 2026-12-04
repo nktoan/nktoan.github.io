@@ -23,6 +23,21 @@ Personal website of Toan Nguyen, built on [academic-homepage](https://github.com
 | Fonts (self-hosted) | `assets/fonts/`, `assets/css/fonts.css` |
 | Colours (light and dark) | top of `assets/css/global.css` |
 
+## Video thumbnails for papers
+
+A paper can show a short looping video instead of a still image. Add `cover_video` next to `cover` in its file in `_publications/`; the image is kept as the poster shown before the video loads and for visitors who prefer reduced motion:
+
+```yaml
+cover: /assets/images/covers/fogo.jpg
+cover_video: /assets/videos/covers/fogo.mp4
+```
+
+Keep clips short, silent and small (10-20 s, about 1-2 MB). Lower -crf means sharper and bigger; 16-20 keeps text crisp. To cut one from a longer video with ffmpeg (start at 56 s, take 28 s, play 1.4x faster):
+
+```bash
+ffmpeg -ss 56 -t 28 -i input.mp4 -an -vf "setpts=PTS/1.4,scale=1440:-2:flags=lanczos,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow -movflags +faststart assets/videos/covers/name.mp4
+```
+
 ## Writing a blog post
 
 1. Copy `_drafts/post-template.md` to `_posts/2026-12-01-my-post.md`.

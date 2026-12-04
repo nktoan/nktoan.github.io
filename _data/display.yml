@@ -26,6 +26,7 @@ visitor_map:
   clustrmaps_id: ""
   width: 300
 
+
 # Optional Google Analytics 4 measurement ID (G-XXXXXXXXXX). Leave empty to disable.
 google_analytics: ""
 
