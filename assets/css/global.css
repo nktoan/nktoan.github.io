@@ -565,3 +565,8 @@ body > .container-lg { width: 100%; }
 .text-profile-bio .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.2s ease-in-out 0.4s 2; }
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
 @media (prefers-reduced-motion: reduce) { .text-profile-bio .wave { animation: none; } }
+
+/* positions under the name in the profile card: keep each line on one row */
+.profile-positions { font-size: 0.84rem; line-height: 1.55; }
+.profile-positions .col { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+@media (max-width: 1199.98px) and (min-width: 992px) { .profile-positions .col { white-space: normal; } }

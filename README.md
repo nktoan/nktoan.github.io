@@ -1,6 +1,6 @@
 # nktoan.github.io
 
-Personal website of Toan Nguyen, built on [academic-homepage](https://github.com/luost26/academic-homepage), with:
+Personal website of Toan Nguyen, built on [academic-homepage](https://github.com/luost26/academic-homepage) (same base as [linhlpv.github.io](https://linhlpv.github.io/)), with:
 
 - light/dark mode (follows the system setting until the visitor clicks the toggle; the choice is remembered),
 - a visitor map (ClustrMaps) in the footer,

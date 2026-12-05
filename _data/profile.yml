@@ -3,7 +3,9 @@ navbar_name: ""
 
 positions:
 - name: Postdoctoral Research Fellow
-- name: CRUISE Research Group, UNSW Sydney
+- name: CRUISE Research Group
+- name: The University of New South Wales
+- name: (UNSW Sydney)
   # logo: /assets/images/badges/unsw.png   # optional: drop a small logo here
 
 email: "toan.nguyen@unsw.edu.au"
@@ -18,7 +20,7 @@ short_bio_text_justify: false
 short_bio: >-
   <p class="bio-lead">Hi! <span class="wave">👋</span> I'm Toan Nguyen <span class="bio-vn">(Vietnamese name: Khánh Toàn)</span>.</p>
   <p class="ip"><i class="fas fa-building-columns ic"></i>
-    I'm a Postdoctoral Research Fellow at the School of Computer Science and Engineering, UNSW Sydney.
+    I'm a Postdoctoral Research Fellow at the School of Computer Science and Engineering, The University of New South Wales (UNSW Sydney).
     I work with <a href="https://cruiseresearchgroup.github.io/">Prof. Flora Salim</a> in the CRUISE Research Group.
     I'm also an AI/ML Scientist at <a href="https://www.datacruiser.ai/">DataCruiser</a>.
   </p>
@@ -66,7 +68,7 @@ experience:
   dept: "AI for the moving world"
   position: AI/ML Scientist
   date: May 2026 - Present
-- name: UNSW Sydney
+- name: The University of New South Wales (UNSW Sydney)
   # logo: /assets/images/badges/unsw.png
   dept: School of Computer Science and Engineering, CRUISE Research Group
   position: Postdoctoral Research Fellow
