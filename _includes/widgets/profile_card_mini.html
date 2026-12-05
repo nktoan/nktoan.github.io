@@ -24,11 +24,13 @@
                 <div class="row small profile-positions">
                     <div class="col text-center">
                         {% for position in site.data.profile.positions %}
+                        {% if position.gap %}<div class="pos-gap"></div>{% else %}
                         {{ position.name }}
                         {% if position.logo -%}
                         <img src="{{ position.logo | relative_url }}" alt="" class="inline-badge" style="max-height: 1.2em; vertical-align: middle; margin-left: 5px;"/>
                         {%- endif %}
                         <br/>
+                        {% endif %}
                         {% endfor %}
                     </div>
                 </div>

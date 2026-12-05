@@ -6,6 +6,9 @@ positions:
 - name: CRUISE Research Group
 - name: The University of New South Wales
 - name: (UNSW Sydney)
+- gap: true
+- name: AI/ML Scientist
+- name: <a href="https://www.datacruiser.ai/">DataCruiser</a>
   # logo: /assets/images/badges/unsw.png   # optional: drop a small logo here
 
 email: "toan.nguyen@unsw.edu.au"

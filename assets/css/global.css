@@ -570,3 +570,4 @@ body > .container-lg { width: 100%; }
 .profile-positions { font-size: 0.84rem; line-height: 1.55; }
 .profile-positions .col { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
 @media (max-width: 1199.98px) and (min-width: 992px) { .profile-positions .col { white-space: normal; } }
+.profile-positions .pos-gap { height: 0.6rem; }
