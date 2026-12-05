@@ -7,7 +7,8 @@ pub_ab:   "CoLLAs"
 pub_date: "2026"
 abstract: >-
   A LoRA mixture-of-experts framework for continual learning in LLMs and VLMs. A short-lived transient expert first measures which parameters matter for the new task, and that estimate then guides how the update is merged into the stable experts.
-cover: /assets/images/covers/cpmoe.jpg
+cover: /assets/images/covers/cpmoe-anim.jpg
+cover_video: /assets/videos/covers/cpmoe.mp4
 authors:
 - Yang Liu
 - Toan Nguyen
